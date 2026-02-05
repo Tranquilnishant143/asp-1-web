@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sliding Testimonial Carousel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f0f0f0;
+      margin: 0;
+      padding: 0;
+    }
+
+    section.tst-testimonial {
+      max-width: 1200px;
+      margin: 80px auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      padding: 0 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Left Content */
+    .tst-content {
+      flex: 1 1 500px;
+      min-width: 280px;
+    }
+
+    .tst-sub-title {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: #1CBBB6;
+    }
+
+    .tst-sub-title span {
+      border-top: 1px dashed #1CBBB6;
+      width: 40px;
+    }
+
+    .tst-content h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 60px;
+      font-weight: 600;
+      color: #232323;
+      line-height: 1.1;
+      margin: 20px 0;
+      letter-spacing: -2px;
+    }
+
+    .tst-content p {
+      font-size: 18px;
+      color: #7B7B7B;
+      line-height: 28px;
+      margin-bottom: 30px;
+    }
+
+    /* Arrows */
+    .tst-arrows {
+      display: flex;
+      gap: 15px;
+    }
+
+    .tst-arrow {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 2px solid #1CBBB6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 22px;
+      color: #1CBBB6;
+      transition: all 0.3s;
+    }
+
+    .tst-arrow:hover {
+      background: #1CBBB6;
+      color: #fff;
+    }
+
+    /* Right Slider (Carousel) */
+    .tst-slider {
+      flex: 1 1 400px;
+      min-width: 300px;
+      max-width: 450px;
+      overflow: hidden;
+      position: relative;
+      border-radius: 20px;
+    }
+
+    .tst-slider-wrapper {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .tst-card {
+      flex: 0 0 100%;
+      box-sizing: border-box;
+      padding: 30px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #1CBBB6 0%, #103231 100%);
+      color: #fff;
+    }
+
+    .tst-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+
+    .tst-card h4 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      font-weight: 500;
+    }
+
+    .tst-card p {
+      font-size: 16px;
+      line-height: 26px;
+      margin-bottom: 15px;
+    }
+
+    .tst-stars {
+      color: #FFB124;
+      font-size: 18px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      section.tst-testimonial {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+      }
+      .tst-content h1 {
+        font-size: 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .tst-content h1 {
+        font-size: 30px;
+      }
+      .tst-card {
+        padding: 20px;
+      }
+      .tst-card h3 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="tst-testimonial">
+    <!-- Left Content -->
+    <div class="tst-content">
+      <div class="tst-sub-title">
+        <span></span>
+        CLIENT TESTIMONIAL
+        <span></span>
+      </div>
+      <h1>Excellence in Every<br>Where Ideas</h1>
+      <p>A creative agency special providing innovative and unique solutions to businesses build.</p>
+      <div class="tst-arrows">
+        <div class="tst-arrow" id="tst-prev">&#8592;</div>
+        <div class="tst-arrow" id="tst-next">&#8594;</div>
+      </div>
+    </div>
+
+    <!-- Right Slider -->
+    <div class="tst-slider">
+      <div class="tst-slider-wrapper" id="tst-wrapper">
+        <div class="tst-card">
+          <h3>Rajeev Shukla</h3>
+          <h4>Marketing Coordinator</h4>
+          <p>A creative agency providing innovative and unique solutions to businesses build their brand.</p>
+          <div class="tst-stars">★★★★☆</div>
+          <div>
+  <img src="css/js/images/comma.png" alt="Comma Icon">
+</div>        
+        </div>
+        <div class="tst-card">
+          <h3>Devon Lane</h3>
+          <h4>Designer</h4>
+          <p>They transformed our website with an amazing new brand identity and seamless UX.</p>
+          <div class="tst-stars">★★★★★</div>
+          <div>
+  <img src="css/js/images/comma.png" alt="Comma Icon">
+</div>        
+        </div>
+        <div class="tst-card">
+          <h3>Neha Sharma</h3>
+          <h4>Entrepreneur</h4>
+          <p>Their creative strategies boosted our digital presence and helped us scale fast.</p>
+          <div class="tst-stars">★★★★★</div>
+          <div>
+  <img src="css/js/images/comma.png" alt="Comma Icon">
+</div>        
+</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const wrapper = document.getElementById("tst-wrapper");
+    const nextBtn = document.getElementById("tst-next");
+    const prevBtn = document.getElementById("tst-prev");
+    const slides = document.querySelectorAll(".tst-card");
+
+    let index = 0;
+
+    function updateSlide() {
+      wrapper.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      index = (index + 1) % slides.length;
+      updateSlide();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      index = (index - 1 + slides.length) % slides.length;
+      updateSlide();
+    });
+
+    // Auto Slide
+    setInterval(() => {
+      index = (index + 1) % slides.length;
+      updateSlide();
+    }, 5000);
+  </script>
+  
+</body>
+</html>
